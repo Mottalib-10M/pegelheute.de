@@ -7,8 +7,8 @@ const lang = 'de';
 const description = 'Melden Sie einen Pegelwert, einen Kennwert oder eine Erklärung, die falsch wirkt, oder fragen Sie, wie Sie einen Pegel kostenlos auf Ihrer eigenen Seite zeigen können.';
 ---
 <PageLayout title="Kontakt Pegel Heute: Fehler melden oder Pegel einbinden" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Kontakt', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Kontakt</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Kontakt</h1>
     <p>Per E-Mail, Antwort meist innerhalb einer Woche: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Etwas auf einer Seite stimmt nicht</h2>
     <p>Nennen Sie die Seite, den Wert und, wenn möglich, die amtliche Quelle, die etwas anderes sagt. Wir vergleichen mit PEGELONLINE und korrigieren, wenn wir uns geirrt haben. Einen Messfehler an einem Pegel kann nur die WSV beheben.</p>

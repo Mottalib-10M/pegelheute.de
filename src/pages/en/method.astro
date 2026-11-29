@@ -14,8 +14,8 @@ const description = 'How Pegel Heute works: PEGELONLINE raw data, snapshot and l
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: title, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Method: how Pegel Heute calculates</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Method: how Pegel Heute calculates</h1>
     <p>Every tool runs on one set of formulas in your browser. For each part, here is what we do, where the number comes from and where the limit is. Latest snapshot: {quand(FETCHED_AT, lang)}.</p>
     <h2>Source and licence</h2>
     <p>Water levels, gauge datums and reference values come from the <Fragment set:html={s('pegelonline-api', 'PEGELONLINE REST interface')} /> of the Federal Waterways and Shipping Administration. The data is published under the <Fragment set:html={s('dl-de-zero', 'Data licence Germany – Zero – version 2.0')} /> (<Fragment set:html={s('pegelonline-nutzung', 'terms of use')} />). It is unchecked raw data. We show {RAW_STATIONS.length} gauges with a water level on the Rhine, Elbe, Danube, Main, Moselle and Weser.</p>

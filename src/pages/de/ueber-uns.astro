@@ -12,8 +12,8 @@ const description = 'Wer Pegel Heute macht: Radif Partners, unabhängig von WSV,
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path }])]} breadcrumbs={[{ label: 'Über uns' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über {SITE_NAMES[lang]}</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Über {SITE_NAMES[lang]}</h1>
     <p>{AUTHOR_DESC.de}</p>
     <h2>Warum es diese Seite gibt</h2>
     <p>Wer im Herbst 2026 „Pegel Kaub“ oder „Pegel Köln“ suchte, fand vor allem Nachrichten mit einer Zahl ohne Uhrzeit, Kurven ohne Wert im Text und Karten. Die amtlichen Daten sind offen, aber schwer zu lesen. Diese Seite stellt jeden Wert mit Messzeit, Tendenz über 24 Stunden und den Kennwerten seiner Station dar und erklärt, was zum Beispiel GlW, MHW oder Hochwassermarke II bedeuten.</p>

@@ -47,15 +47,17 @@ const rivApi = riverId ? riverById(riverId).api : undefined;
 const capt = riverId ? { de: `Alle ${compactOf(riverId).length} Pegel mit Wasserstand ${riverId === 'rhein' || riverId === 'main' ? 'am' : 'an der'} ${riverById(riverId).de}, in Fließrichtung.`, en: `All ${compactOf(riverId).length} gauges with a water level on the ${riverById(riverId).en}, in the direction of flow.` }[lang] : '';
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={crumbs}>
+  <Fragment slot="bandeau">
+  <header>
+    <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+    <p class="mt-2 text-base text-navy-700 sm:text-lg" set:html={x.intro(h)} />
+    <p data-chrome class="mt-1 text-sm text-navy-600">{indep} <a href={SOURCES(lang).hochwasserzentralen.url} target="_blank" rel="nofollow noopener" class="underline">{indep2}</a>.</p>
+  </header>
+  <div id="rechner" data-outil data-chrome class="scroll-mt-4">
+    <Tool kind={page.tool} lang={lang} river={page.kind === 'guide' ? 'alle' : riverId} initial={initial} idPrefix={`p${page.order}`} miniHref={miniHref} />
+  </div>
+  </Fragment>
   <article>
-    <header class="mb-4">
-      <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-      <p class="mt-2 text-base text-navy-700 sm:text-lg" set:html={x.intro(h)} />
-      <p data-chrome class="mt-1 text-sm text-navy-600">{indep} <a href={SOURCES(lang).hochwasserzentralen.url} target="_blank" rel="nofollow noopener" class="underline">{indep2}</a>.</p>
-    </header>
-    <div id="rechner" data-outil data-chrome class="mb-4 scroll-mt-4">
-      <Tool kind={page.tool} lang={lang} river={page.kind === 'guide' ? 'alle' : riverId} initial={initial} idPrefix={`p${page.order}`} miniHref={miniHref} />
-    </div>
     {st && stationUuid && <Verlauf client:visible lang={lang} uuid={stationUuid} serie={series(stationUuid)} kenn={st} name={x.nav} />}
     <p class="mb-6 text-sm text-navy-600">{lang === 'de' ? 'Erstellt von' : 'Prepared by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a> · {lang === 'de' ? 'Daten: PEGELONLINE, beim Öffnen der Seite live gelesen' : 'Data: PEGELONLINE, read live when the page opens'}</p>
     <Clamp text={x.resume(h)} lang={lang} id={`clamp-${page.id}`} class="mb-8" />

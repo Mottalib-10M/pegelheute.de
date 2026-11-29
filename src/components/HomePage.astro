@@ -33,12 +33,14 @@ const indep2 = { de: 'Hochwasserzentralen der Länder', en: 'German state flood 
 const capt = { de: 'Die zwölf meistgesuchten Pegel (nach Google-Suchanfragen, November 2026).', en: 'The twelve most searched gauges (by Google searches, November 2026).' }[lang];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
-  <header class="mb-4">
+  <Fragment slot="bandeau">
+  <header>
     <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg" set:html={x.intro(h)} />
     <p data-chrome class="mt-1 text-sm text-navy-600">{indep} <a href={SOURCES(lang).hochwasserzentralen.url} target="_blank" rel="nofollow noopener" class="underline">{indep2}</a>.</p>
   </header>
   <div data-outil data-chrome><Tool kind="pegel" lang={lang} river="alle" initial={koeln} idPrefix="home" /></div>
+  </Fragment>
   <dl data-chrome class="limits my-6 text-sm">
     {x.facts(h).map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
   </dl>

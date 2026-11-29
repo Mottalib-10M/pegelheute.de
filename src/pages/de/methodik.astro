@@ -14,8 +14,8 @@ const description = 'Wie Pegel Heute rechnet: PEGELONLINE-Rohdaten, Momentaufnah
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: title, description, path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Methodik', path }])]} breadcrumbs={[{ label: 'Methodik' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Methodik: so rechnet Pegel Heute</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Methodik: so rechnet Pegel Heute</h1>
     <p>Alle Werkzeuge nutzen eine Rechenlogik, die in Ihrem Browser läuft. Für jeden Teil steht hier, was wir tun, woher die Zahl kommt und wo die Grenze liegt. Letzte Momentaufnahme: {quand(FETCHED_AT, lang)}.</p>
     <h2>Quelle und Lizenz</h2>
     <p>Wasserstände, Pegelnullpunkte und Kennwerte stammen aus der <Fragment set:html={s('pegelonline-api', 'REST-Schnittstelle von PEGELONLINE')} /> der Wasserstraßen- und Schifffahrtsverwaltung des Bundes. Die Daten stehen unter der <Fragment set:html={s('dl-de-zero', 'Datenlizenz Deutschland – Zero – Version 2.0')} /> (<Fragment set:html={s('pegelonline-nutzung', 'Nutzungsbedingungen')} />). Es sind ungeprüfte Rohdaten. Wir zeigen {RAW_STATIONS.length} Pegel mit Wasserstand an Rhein, Elbe, Donau, Main, Mosel und Weser.</p>

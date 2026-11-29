@@ -12,8 +12,8 @@ const description = 'Who makes Pegel Heute: Radif Partners, independent of the W
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About {SITE_NAMES[lang]}</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>About {SITE_NAMES[lang]}</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why this site exists</h2>
     <p>Searching for the Kaub or Cologne gauge in autumn 2026 mostly turned up news items with a number and no time, curves with no value in the text, and maps. The official data is open but hard to read. This site shows every reading with its time, its 24-hour trend and its station's reference values, and explains what GlW, MHW or flood mark II actually mean.</p>

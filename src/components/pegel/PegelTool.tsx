@@ -106,9 +106,9 @@ export default function PegelTool({ lang, stations, initial, idPrefix = 'pt', ri
             <summary className="cursor-pointer text-sm font-medium text-navy-700">{T.mehr}</summary>
             <table className="mt-1 w-full text-sm"><tbody className="divide-y divide-navy-200">{mehr.map(row)}</tbody></table>
           </details>
-          <p className="mt-2 text-xs text-navy-500 hyphens-auto [overflow-wrap:anywhere]">{T.note}{rhein && st.m1 !== undefined ? ` ${T.rechtNote}` : ''} <a href={methodHref} className="underline">{T.method}</a> · <a href={warnHref} className="underline" target="_blank" rel="noopener nofollow">{T.warn}</a></p>
         </div>
       </div>
+      <p className="mt-3 text-xs text-navy-500 hyphens-auto [overflow-wrap:anywhere]">{T.note}{rhein && st.m1 !== undefined ? ` ${T.rechtNote}` : ''} <a href={methodHref} className="underline">{T.method}</a> · <a href={warnHref} className="underline" target="_blank" rel="noopener nofollow">{T.warn}</a></p>
       <span hidden data-build={fetchedAt} />
     </div>
   );
