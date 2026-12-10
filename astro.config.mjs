@@ -5,6 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE_URL, LAST_UPDATED } from './src/data/site-config.js';
 import { ROUTES, NOINDEX_PATHS, LOCALES, DEFAULT_LOCALE } from './src/i18n/routes.js';
+import MINI from './src/data/mini.json' with { type: 'json' };
+// Pages de service : date du dernier changement du contenu ; toutes les autres affichent le relevé PEGELONLINE du jour.
+const SERVICE = new Set(['method', 'about', 'widget', 'contact', 'editorial', 'privacy', 'terms', 'cookies']);
 export default defineConfig({
   site: SITE_URL, trailingSlash: 'always',
   integrations: [react(), sitemap({
@@ -14,9 +17,9 @@ export default defineConfig({
          pages d'iframe, hors sitemap pour la meme raison. */
       return p !== '/' && !NOINDEX_PATHS.includes(p) && !p.startsWith('/embed/'); },
     serialize(item) {
-      item.lastmod = new Date(LAST_UPDATED);
       const p = new URL(item.url).pathname;
       const pair = ROUTES.find((r) => LOCALES.some((l) => r.paths[l] === p));
+      item.lastmod = new Date(pair && !SERVICE.has(pair.id) ? MINI.fetchedAt : LAST_UPDATED);
       if (pair && LOCALES.length > 1) item.links = [...LOCALES.map((l) => ({ lang: l, url: `${SITE_URL}${pair.paths[l]}` })), { lang: 'x-default', url: `${SITE_URL}${pair.paths[DEFAULT_LOCALE]}` }];
       return item;
     },

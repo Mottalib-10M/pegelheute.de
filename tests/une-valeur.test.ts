@@ -37,7 +37,7 @@ describe('une valeur par station', () => {
     expect(v.textContent.replace(/\s/g, ' ')).toBe(`${K.v} cm`);
     putLive(K.u, LIVE);
     applyLive(root, 'de');
-    expect(v.textContent.replace(/\s/g, ' ')).toBe('116 cm');
+    expect(v.textContent.replace(/\s/g, ' ')).toBe(`${LIVE.v} cm`);
     expect(els.find((e) => e.dataset.f === 't')!.textContent).toBe('14. November 2026, 16:15 Uhr');
     expect(els.find((e) => e.dataset.f === 'd')!.textContent.replace(/\s/g, ' ')).toBe('+26 cm (steigend)');
   });
@@ -49,16 +49,16 @@ describe('une valeur par station', () => {
     const spec = getSpec('marke', 'de');
     const st = spec.inputs.find((i) => i.id === 'st')!.def;
     expect(spec.live!.uuid({ st })).toBe(K.u);
-    expect(boite).toBe(116);
+    expect(boite).toBe(LIVE.v);
     expect(chapeau!.replace(/\s/g, ' ')).toBe(`${boite} cm`);
   });
 
   it('une lecture plus ancienne ne remplace pas une plus récente, et garde la tendance', () => {
     putLive(K.u, LIVE);
     putMany({ [K.u]: { v: 50, t: '2026-11-14T14:00:00+00:00' } });
-    expect(getLive(K.u)!.v).toBe(116);
-    putMany({ [K.u]: { v: 118, t: '2026-11-14T15:30:00+00:00' } });
-    expect(getLive(K.u)!.v).toBe(118);
+    expect(getLive(K.u)!.v).toBe(LIVE.v);
+    putMany({ [K.u]: { v: LIVE.v + 2, t: '2026-11-14T15:30:00+00:00' } });
+    expect(getLive(K.u)!.v).toBe(LIVE.v + 2);
     expect(getLive(K.u)!.p).toBe(LIVE.p);
   });
 

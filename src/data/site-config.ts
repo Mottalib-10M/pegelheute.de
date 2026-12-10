@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+// Date du dernier vrai changement du contenu, tirée de git avant chaque build (scripts/date-maj.mjs, MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber einer unabhängigen Übersicht der Pegelstände an Rhein, Elbe, Donau, Main, Mosel und Weser auf Grundlage der amtlichen Rohdaten von PEGELONLINE", "en": "Publisher of an independent overview of water levels on the Rhine, Elbe, Danube, Main, Moselle and Weser, built on the official PEGELONLINE raw data"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners liest die Wasserstände der Bundeswasserstraßen über die offene Schnittstelle PEGELONLINE der Wasserstraßen- und Schifffahrtsverwaltung des Bundes (Lizenz DL-DE->Zero-2.0), stellt jeden Wert mit Uhrzeit, Tendenz über 24 Stunden und den amtlichen Kennwerten der Station (MW, MHW, GlW, Hochwassermarken) dar und erklärt, was die Zahl bedeutet. Wir sind keine Behörde, geben keine Hochwasserwarnung heraus und verweisen für Warnungen auf die Hochwasserzentralen der Länder.", "en": "Radif Partners reads the water levels of Germany's federal waterways through the open PEGELONLINE interface of the Federal Waterways and Shipping Administration (licence DL-DE->Zero-2.0), shows each value with its time, its 24-hour trend and the station's official reference levels (mean water, mean high water, GlW, flood marks) and explains what the number means. We are not an authority, issue no flood warning and refer to the flood centres of the German states for warnings."};

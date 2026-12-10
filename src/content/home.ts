@@ -12,7 +12,7 @@ const pct = (x: number, h: Helpers) => formatPercent(x, 0, h.lang);
 
 const de: HomeLang = {
   title: 'Pegelstände aktuell: Rhein, Elbe, Donau, Main und Mosel',
-  description: 'Pegelstände aktuell an 202 Pegeln von Rhein, Elbe, Donau, Main, Mosel und Weser: Wert, Uhrzeit, Tendenz 24 h, Abstand zu Mittelwasser und Hochwassermarken.',
+  description: `Pegelstände aktuell an ${STATS.total} Pegeln von Rhein, Elbe, Donau, Main, Mosel und Weser: Wert, Uhrzeit, Tendenz 24 h, Abstand zu Mittelwasser und Hochwassermarken.`,
   h1: 'Pegelstände aktuell an Rhein, Elbe, Donau, Main, Mosel und Weser',
   tableTitle: 'Die meistgesuchten Pegel',
   foldTitle: 'Pegel verstehen: die Einzelheiten',
@@ -62,7 +62,7 @@ const de: HomeLang = {
 
 const en: HomeLang = {
   title: 'River Levels Today in Germany: Rhine, Elbe, Danube Gauges',
-  description: 'River levels today at 202 gauges on the Rhine, Elbe, Danube, Main, Moselle and Weser: reading, time, 24-hour trend and distance to mean water and flood marks.',
+  description: `River levels today at ${STATS.total} gauges on the Rhine, Elbe, Danube, Main, Moselle and Weser: reading, time, 24-hour trend and distance to mean water and flood marks.`,
   h1: 'River levels today in Germany: Rhine, Elbe, Danube, Main, Moselle and Weser',
   tableTitle: 'The most searched gauges',
   foldTitle: 'Understanding gauges: the details',
