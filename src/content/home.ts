@@ -16,7 +16,7 @@ const de: HomeLang = {
   h1: 'Pegelstände aktuell an Rhein, Elbe, Donau, Main, Mosel und Weser',
   tableTitle: 'Die meistgesuchten Pegel',
   foldTitle: 'Pegel verstehen: die Einzelheiten',
-  intro: (h) => { const k = h.k('KÖLN'); return `Pegelstände aktuell für ${h.n(STATS.total)} Pegel an sechs Flüssen. Köln jetzt: ${h.vv(k)} (Stand: ${h.wt(k)}), ${h.trend('KÖLN')} in 24 Stunden.`; },
+  intro: (h) => { const k = h.k('KÖLN'); return `Pegelstände aktuell für ${h.n(STATS.total)} Pegel an sechs Flüssen. Köln zuletzt: ${h.vv(k)} (Stand: ${h.wt(k)}), ${h.trend('KÖLN')} in 24 Stunden.`; },
   facts: (h) => [
     { k: 'Pegel auf dieser Seite', v: h.n(STATS.total) },
     { k: 'Flüsse', v: h.n(6) },
@@ -66,7 +66,7 @@ const en: HomeLang = {
   h1: 'River levels today in Germany: Rhine, Elbe, Danube, Main, Moselle and Weser',
   tableTitle: 'The most searched gauges',
   foldTitle: 'Understanding gauges: the details',
-  intro: (h) => { const k = h.k('KÖLN'); return `River levels today in Germany for ${h.n(STATS.total)} gauges on six rivers. Cologne now: ${h.vv(k)} (as of ${h.wt(k)}), ${h.trend('KÖLN')} over 24 hours.`; },
+  intro: (h) => { const k = h.k('KÖLN'); return `River levels today in Germany for ${h.n(STATS.total)} gauges on six rivers. Cologne, last reading: ${h.vv(k)} (as of ${h.wt(k)}), ${h.trend('KÖLN')} over 24 hours.`; },
   facts: (h) => [
     { k: 'Gauges on this site', v: h.n(STATS.total) },
     { k: 'Rivers', v: h.n(6) },

@@ -8,7 +8,7 @@ name: PEGELONLINE snapshot update and deploy
 # Modèle : canadaprocessingtimes.com/.github/workflows/update-data.yml (RECETTE, sites à données datées).
 on:
   schedule:
-    - cron: "20 4 * * *"
+    - cron: "17 1 * * *" # GitHub lance vers 7 h plus tard : HTML du jour dès le matin
   push:
     branches: [main]
   workflow_dispatch:

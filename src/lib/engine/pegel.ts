@@ -102,7 +102,7 @@ export const VERDIKT: Record<LageId, { de: string; en: string }> = {
   ueberM1: { de: 'Hochwasser: über der ersten Hochwassermarke, Schifffahrt eingeschränkt', en: 'Flood: above the first flood mark, shipping restricted' },
   ueberMHW: { de: 'Hoch: über dem typischen Jahreshochwasser', en: 'High: above the typical yearly flood' },
   ueberMW: { de: 'Normal: etwas über dem üblichen Stand, kein Hochwasser', en: 'Normal: a little above the usual level, no flood' },
-  unterMW: { de: 'Eher niedrig: unter dem üblichen Stand, kein Hochwasser', en: 'Rather low: below the usual level, no flood' },
+  unterMW: { de: 'Normal: etwas unter dem üblichen Stand, kein Hochwasser', en: 'Normal: a little below the usual level, no flood' },
   unterMNW: { de: 'Niedrig: tiefer als im typischen Jahrestief, kein Hochwasser', en: 'Low: lower than the typical yearly low, no flood' },
   unterNNW: { de: 'Rekordtief: so niedrig wie nie zuvor gemessen oder tiefer', en: 'Record low: as low as ever measured, or lower' },
   unbekannt: { de: 'Keine Einordnung möglich: Für diesen Pegel gibt es keine amtlichen Vergleichswerte', en: 'No rating possible: this gauge has no official reference values' },
